@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoSeek research project: belief-guided multi-robot target search with limited communication.">
+  <meta name="theme-color" content="#10243b">
+  <title>CoSeek · Belief-Guided Multi-Robot Target Search</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="media-data.js" defer></script>
+  <script src="gallery.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#abstract"><span lang="en">Skip to content</span></a>
+  <header class="site-header">
+    <div class="nav-wrap">
+      <a class="wordmark" href="#top" aria-label="CoSeek"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>CoSeek</a>
+      <nav class="primary-nav" aria-label="Sections">
+        <a href="#abstract"><span lang="en">Abstract</span></a>
+        <a href="#method"><span lang="en">Method</span></a>
+        <a href="#experiments"><span lang="en">Experiments</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="title">
+      <h1 class="wrap" id="title">
+        <span class="hero-mark">CoSeek</span>
+        <span lang="en" class="hero-title">Belief-Guided Regional Coordination for Decentralized Multi-Robot Target Search under Limited Communication</span>
+      </h1>
+    </section>
+
+    <section class="wrap abstract section" id="abstract" aria-labelledby="abstract-heading">
+      <header class="section-heading">
+        <h2 id="abstract-heading">Abstract</h2>
+      </header>
+      <div class="abstract-copy">
+        <div lang="en">
+          <p>Efficient multi-robot target search in large-scale unknown environments requires continuous integration of fragmented target evidence and effective coordination of search effort. However, communication constraints delay evidence exchange, leaving robots with divergent assessments of evolving regional search values and hindering complementary search. In this paper, we present <strong>CoSeek</strong>, a fully decentralized framework for multi-robot target search under limited communication, coupling persistent regional belief reasoning with distributed coordination. To organize spatially and temporally distributed target evidence, we introduce persistent Target Search Regions (TSRs) that associate accumulated evidence with remaining exploration opportunities, providing compact units for information exchange, fusion, and coordination. To infer and continually revise regional target beliefs, we formulate a recursive model that combines scene–target associations with far-field visual cues from beyond the current geometric map, while discounting beliefs as unsuccessful search coverage accumulates.</p>
+          <p>To reconcile divergent regional beliefs, robots opportunistically exchange evidence and integrate its components according to their distinct roles in belief inference. Each robot independently computes belief-aware region assignments on its own map, accounting for travel costs and last-known teammate commitments to maintain complementary search under changing connectivity and team membership. Extensive experiments spanning large-scale outdoor multi-instance search, standard indoor benchmarks, and real-world deployments demonstrate improved search performance over existing methods and sustained complementary search under limited communication.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" id="overview">
+      <header class="section-heading"><h2><span lang="en">CoSeek at a glance</span></h2></header>
+      <figure class="paper-figure">
+        <button id="expand-figure" class="figure-image" type="button" aria-label="Expand Figure 1">
+          <img src="assets/project/overview.webp" width="2798" height="986" alt="CoSeek paper Figure 1, showing search challenges, regional coordination, and experimental outcomes.">
+          <span class="expand" aria-hidden="true">⤢</span>
+        </button>
+        <figcaption>
+          <span lang="en"><strong>Figure 1.</strong> Search challenges, belief-guided coordination, and observed search outcomes.</span>
+        </figcaption>
+      </figure>
+      <section class="scenario media-block" id="scenario" aria-labelledby="scenario-heading">
+        <div class="media-heading">
+          <h3 id="scenario-heading">Scenario demonstration</h3>
+        </div>
+        <div class="scenario-row">
+          <article class="scenario-card">
+            <video controls playsinline muted loop preload="none" poster="assets/project/scenario-team.jpg" aria-label="Fully Distributed Search with Dynamic Team Membership">
+              <source src="assets/project/scenario-team.mp4" type="video/mp4">
+            </video>
+            <div class="scenario-copy">
+              <h4>Fully Distributed Search with Dynamic Team Membership</h4>
+              <p>Robots coordinate the search without a central controller. Robot 4 joins as Robot 3 stops, starts with its own observations, and incorporates shared regional evidence when a link becomes available. The team continues searching as its membership changes.</p>
+            </div>
+          </article>
+          <article class="scenario-card">
+            <video controls playsinline muted loop preload="none" poster="assets/project/scenario-intermittent.jpg" aria-label="Belief Reasoning and Fusion under Limited Communication">
+              <source src="assets/project/scenario-intermittent.mp4" type="video/mp4">
+            </video>
+            <div class="scenario-copy">
+              <h4>Belief Reasoning and Fusion under Limited Communication</h4>
+              <p>When Robot 1 loses contact, it reasons from local Target Search Region (TSR) states. Scene context and a distant vehicle cue raise its belief in the parking region. Robots exchange and fuse source-specific evidence when links are available.</p>
+            </div>
+          </article>
+          <article class="scenario-card">
+            <video controls playsinline muted loop preload="none" poster="assets/project/scenario-complementary.jpg" aria-label="Belief-Guided Complementary Task Assignment">
+              <source src="assets/project/scenario-complementary.mp4" type="video/mp4">
+            </video>
+            <div class="scenario-copy">
+              <h4>Belief-Guided Complementary Task Assignment</h4>
+              <p>Robot 4 integrates evidence from Robot 2 and takes a different route. Each robot weighs target belief, remaining exploration opportunities, travel cost, and the last known teammate assignments to reduce overlap and distribute search effort.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="method section" id="method">
+      <div class="wrap">
+        <header class="section-heading"><h2><span lang="en">Method framework</span></h2></header>
+        <p class="section-lead">
+          <span lang="en">Follow how CoSeek represents TSR state, updates beliefs, exchanges evidence, assigns regions, and incorporates execution feedback.</span>
+        </p>
+        <div class="method-frame">
+          <video id="method-video" class="wide-video" controls playsinline muted loop preload="none" poster="assets/project/method-updated.jpg" aria-label="Animated method framework">
+            <source src="assets/project/method-updated.mp4" type="video/mp4">
+          </video>
+          <div class="method-controls" hidden>
+            <div class="method-timeline" role="group" aria-label="Animation chapters">
+              <input id="method-seek" type="range" min="0" max="34" value="0" step="0.01" aria-label="Animation timeline">
+              <div class="method-chapters">
+                <button type="button" data-time="0" aria-current="step">
+                  <span class="chapter-time">0:00</span><span>Framework</span>
+                </button>
+                <button type="button" data-time="2.7">
+                  <span class="chapter-time">0:02.7</span><span>TSR search state</span>
+                </button>
+                <button type="button" data-time="8.2">
+                  <span class="chapter-time">0:08.2</span><span>Recursive belief update</span>
+                </button>
+                <button type="button" data-time="16">
+                  <span class="chapter-time">0:16</span><span>Opportunistic exchange</span>
+                </button>
+                <button type="button" data-time="22.1">
+                  <span class="chapter-time">0:22.1</span><span>Distributed assignment</span>
+                </button>
+                <button type="button" data-time="28.5">
+                  <span class="chapter-time">0:28.5</span><span>Online update</span>
+                </button>
+              </div>
+            </div>
+            <div class="method-toolbar">
+              <button id="method-play" class="solid-button" type="button">
+                <span lang="en">Play</span>
+              </button>
+              <output id="method-time" for="method-seek" aria-live="off">0:00 / 0:34</output>
+              <button id="method-fullscreen" class="plain-button" type="button" aria-label="Full screen">⤢</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section experiments" id="experiments">
+      <header class="section-heading"><h2><span lang="en">Experiments</span></h2></header>
+      <nav class="experiment-nav" aria-label="Experiment categories">
+        <a href="#real-world"><span lang="en">Real-world</span></a>
+        <a href="#outdoor"><span lang="en">Outdoor</span></a>
+        <a href="#indoor"><span lang="en">Indoor</span></a>
+        <a href="#comparison"><span lang="en">Comparisons</span></a>
+      </nav>
+      <div id="gallery"></div>
+      <noscript>Enable JavaScript to browse experiment videos.</noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="wrap"><a class="wordmark" href="#top">CoSeek</a><a href="#top"><span lang="en">Back to top</span></a></div></footer>
+  <template id="field-setup">
+    <div class="field-setup">
+      <div class="field-platform">
+        <h4><span lang="en">Robot platform</span></h4>
+        <img src="assets/project/field-team.webp" width="856" height="530" loading="lazy" alt="Three ground robots used in the field trials">
+        <img class="equipment-image" src="assets/project/field-platform.webp" width="1106" height="556" loading="lazy" alt="Sensor, computing and wireless hardware layout">
+        <dl>
+          <div><dt><span lang="en">Onboard computer</span></dt><dd>Jetson AGX Orin (64 GB)</dd></div>
+          <div><dt><span lang="en">Depth camera</span></dt><dd>RealSense D435i</dd></div>
+          <div><dt><span lang="en">LiDAR</span></dt><dd>Livox Mid-360</dd></div>
+          <div><dt><span lang="en">Wireless mesh</span></dt><dd>MESHCOM ML750C</dd></div>
+        </dl>
+      </div>
+      <div class="field-sites">
+        <h4><span lang="en">Field sites</span></h4>
+        <div class="site-tiles">
+          <figure>
+            <img src="assets/project/site-open.webp" width="1146" height="900" loading="lazy" alt="Overhead view of the open outdoor site">
+            <figcaption><strong><span lang="en">Open outdoor site</span></strong><span lang="en">178 × 182 m · Black car</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/project/site-teaching.webp" width="1250" height="839" loading="lazy" alt="Overhead view of the teaching building">
+            <figcaption><strong><span lang="en">Teaching building</span></strong><span lang="en">83 × 71 m · Fire extinguisher</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/project/site-mixed.webp" width="1250" height="743" loading="lazy" alt="Overhead view of the indoor–outdoor site">
+            <figcaption><strong><span lang="en">Indoor–outdoor site</span></strong><span lang="en">75 × 99 m · Chair</span></figcaption>
+          </figure>
+          <figure>
+            <img src="assets/project/site-community.webp" width="490" height="427" loading="lazy" alt="Overhead view of the residential community">
+            <figcaption><strong><span lang="en">Residential community</span></strong><span lang="en">93 × 90 m · Bench</span></figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </template>
+  <dialog id="figure-dialog" aria-label="Figure 1">
+    <div class="dialog-head"><strong><span lang="en">Figure 1</span></strong><form method="dialog"><button class="plain-button" aria-label="Close">×</button></form></div>
+    <img class="expanded-figure" src="assets/project/overview.webp" alt="Full-resolution CoSeek overview figure">
+  </dialog>
+</body>
+</html>
