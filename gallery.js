@@ -37,6 +37,9 @@
   function mediaPath(video, type) {
     const folder = video.group === "compare" ? "assets/project" : "assets";
     const path = folder + "/" + video.id + "." + type;
+    if (type === "jpg" && (video.group === "outdoor" || video.group === "indoor")) {
+      return path + "?v=elapsed-free";
+    }
     return type === "mp4" ? path + "?v=" + media.get(video.id).bytes : path;
   }
 
