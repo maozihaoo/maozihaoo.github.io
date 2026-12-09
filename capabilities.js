@@ -3,11 +3,11 @@
 
   const scenes = {
     reasoning: {
-      file: "scenario-intermittent", label: "Regional belief reasoning",
+      file: "scenario-intermittent", label: "Persistent regional beliefs",
       steps: [
-        { time: 0, label: "Observe locally", title: "Start from local observations.", text: "Each robot observes a different part of the environment and maintains its own regional search state." },
-        { time: 3, label: "Update beliefs", title: "Turn target-related cues into regional beliefs.", text: "Scene context and visual cues support different target-presence estimates across the robots’ local views." },
-        { time: 7.5, label: "Guide the search", title: "Use accumulated evidence to guide the search.", text: "Regional beliefs give the robots target-directed search priorities beyond their current observations." },
+        { time: 0, label: "Organize observations", title: "Organize evidence across time, space, and robots.", text: "Observations arrive from different robots, viewpoints, and times. Persistent TSRs associate this evidence with stable regional identities." },
+        { time: 3, label: "Preserve evidence roles", title: "Preserve what each type of evidence means.", text: "Scene context provides regional priors, far-field cues support prospective regions, and unsuccessful search provides negative evidence. These components are maintained separately." },
+        { time: 7.5, label: "Refine search priorities", title: "Revise regional beliefs as evidence evolves.", text: "Retained components support recursive belief updates and asynchronous integration when communication becomes available, continually refining regional search priorities." },
       ],
     },
     communication: {

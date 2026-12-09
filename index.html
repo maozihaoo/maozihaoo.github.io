@@ -6,11 +6,11 @@
   <meta name="description" content="CoSeek research project: belief-guided multi-robot target search with limited communication.">
   <meta name="theme-color" content="#10243b">
   <title>CoSeek · Belief-Guided Multi-Robot Target Search</title>
-  <link rel="stylesheet" href="styles.css?v=capabilities-v1">
+  <link rel="stylesheet" href="styles.css?v=capabilities-v2">
   <script src="catalog.js" defer></script>
   <script src="media-data.js?v=elapsed-free" defer></script>
   <script src="gallery.js?v=capabilities-v1" defer></script>
-  <script src="capabilities.js?v=capabilities-v1" defer></script>
+  <script src="capabilities.js?v=capabilities-v2" defer></script>
 </head>
 <body>
   <a class="skip" href="#abstract"><span lang="en">Skip to content</span></a>
@@ -64,15 +64,15 @@
         <div class="wrap">
           <header class="capability-heading">
             <p class="capability-eyebrow"><span>01</span> Persistent Target-Directed Search</p>
-            <h2 id="target-search-heading">Search where the evidence leads.</h2>
-            <p class="capability-deck">Turn scene context, visual cues, and search history into evolving regional priorities.</p>
+            <h2 id="target-search-heading">Organize evidence. Guide the search.</h2>
+            <p class="capability-deck">Bring evidence from different times, places, and robots into persistent regional beliefs under limited communication.</p>
           </header>
           <div class="capability-player" data-capability="reasoning">
             <div class="capability-screen">
-              <video id="reasoning-video" controls playsinline muted loop preload="none" poster="assets/project/scenario-intermittent.jpg" aria-label="Regional belief reasoning illustration">
+              <video id="reasoning-video" controls playsinline muted loop preload="none" poster="assets/project/scenario-intermittent.jpg" aria-label="Evidence organization and regional belief reasoning illustration">
                 <source src="assets/project/scenario-intermittent.mp4" type="video/mp4">
               </video>
-              <span class="capability-scene-label">Regional belief reasoning</span>
+              <span class="capability-scene-label">Persistent regional beliefs</span>
             </div>
             <div class="capability-controls" hidden>
               <div class="capability-transport">
@@ -86,11 +86,11 @@
             </div>
             <div class="capability-caption">
               <span class="capability-caption-index" aria-hidden="true">01</span>
-              <div><h3>Start from local observations.</h3><p>Each robot observes a different part of the environment and maintains its own regional search state.</p></div>
+              <div><h3>Organize evidence across time, space, and robots.</h3><p>Observations arrive from different robots, viewpoints, and times. Persistent TSRs associate this evidence with stable regional identities.</p></div>
             </div>
           </div>
           <div class="capability-notes">
-            <p><strong>Search knowledge persists.</strong> TSRs retain evidence beyond the current view. Scene context and far-field cues support promising regions; unsuccessful search progressively lowers their priority.</p>
+            <p><strong>Distinct spatial meanings and temporal evolution.</strong> Scene context defines regional priors that change as scene estimates evolve. Far-field cues support regions before reliable object localization and persist beyond the current view. Negative evidence strengthens as unsuccessful search coverage accumulates. TSRs retain these components separately for recursive updates and asynchronous exchange.</p>
             <a href="#out-campus-car-1">Watch a campus search <span aria-hidden="true">↗</span></a>
           </div>
         </div>
