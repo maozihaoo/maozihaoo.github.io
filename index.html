@@ -65,8 +65,7 @@
               <source src="assets/project/scenario-team.mp4" type="video/mp4">
             </video>
             <div class="scenario-copy">
-              <h4>Fully Distributed Search with Dynamic Team Membership</h4>
-              <p>Robots coordinate the search without a central controller. Robot 4 joins as Robot 3 stops, starts with its own observations, and incorporates shared regional evidence when a link becomes available. The team continues searching as its membership changes.</p>
+              <h4><span class="scenario-number">1</span> <span>Fully Distributed Search with Dynamic Team Membership</span></h4>
             </div>
           </article>
           <article class="scenario-card">
@@ -74,8 +73,7 @@
               <source src="assets/project/scenario-intermittent.mp4" type="video/mp4">
             </video>
             <div class="scenario-copy">
-              <h4>Belief Reasoning and Fusion under Limited Communication</h4>
-              <p>When Robot 1 loses contact, it reasons from local Target Search Region (TSR) states. Scene context and a distant vehicle cue raise its belief in the parking region. Robots exchange and fuse source-specific evidence when links are available.</p>
+              <h4><span class="scenario-number">2</span> <span>Belief Reasoning and Fusion under Limited Communication</span></h4>
             </div>
           </article>
           <article class="scenario-card">
@@ -83,8 +81,7 @@
               <source src="assets/project/scenario-complementary.mp4" type="video/mp4">
             </video>
             <div class="scenario-copy">
-              <h4>Belief-Guided Complementary Task Assignment</h4>
-              <p>Robot 4 integrates evidence from Robot 2 and takes a different route. Each robot weighs target belief, remaining exploration opportunities, travel cost, and the last known teammate assignments to reduce overlap and distribute search effort.</p>
+              <h4><span class="scenario-number">3</span> <span>Belief-Guided Complementary Task Assignment</span></h4>
             </div>
           </article>
         </div>
@@ -98,30 +95,30 @@
           <span lang="en">Follow how CoSeek represents TSR state, updates beliefs, exchanges evidence, assigns regions, and incorporates execution feedback.</span>
         </p>
         <div class="method-frame">
-          <video id="method-video" class="wide-video" controls playsinline muted loop preload="none" poster="assets/project/method-updated.jpg" aria-label="Animated method framework">
-            <source src="assets/project/method-updated.mp4" type="video/mp4">
+          <video id="method-video" class="wide-video" controls playsinline muted loop preload="none" poster="assets/project/method-v2.jpg" aria-label="Animated method framework">
+            <source src="assets/project/method-v2.mp4" type="video/mp4">
           </video>
           <div class="method-controls" hidden>
             <div class="method-timeline" role="group" aria-label="Animation chapters">
-              <input id="method-seek" type="range" min="0" max="34" value="0" step="0.01" aria-label="Animation timeline">
+              <input id="method-seek" type="range" min="0" max="40" value="0" step="0.01" aria-label="Animation timeline">
               <div class="method-chapters">
                 <button type="button" data-time="0" aria-current="step">
                   <span class="chapter-time">0:00</span><span>Framework</span>
                 </button>
-                <button type="button" data-time="2.7">
-                  <span class="chapter-time">0:02.7</span><span>TSR search state</span>
+                <button type="button" data-time="3.176">
+                  <span class="chapter-time">0:03.2</span><span>TSR search state</span>
                 </button>
-                <button type="button" data-time="8.2">
-                  <span class="chapter-time">0:08.2</span><span>Recursive belief update</span>
+                <button type="button" data-time="10.412">
+                  <span class="chapter-time">0:10.4</span><span>Recursive belief update</span>
                 </button>
-                <button type="button" data-time="16">
-                  <span class="chapter-time">0:16</span><span>Opportunistic exchange</span>
+                <button type="button" data-time="18.824">
+                  <span class="chapter-time">0:18.8</span><span>Opportunistic exchange</span>
                 </button>
-                <button type="button" data-time="22.1">
-                  <span class="chapter-time">0:22.1</span><span>Distributed assignment</span>
+                <button type="button" data-time="26">
+                  <span class="chapter-time">0:26</span><span>Distributed assignment</span>
                 </button>
-                <button type="button" data-time="28.5">
-                  <span class="chapter-time">0:28.5</span><span>Online update</span>
+                <button type="button" data-time="33.529">
+                  <span class="chapter-time">0:33.5</span><span>Online update</span>
                 </button>
               </div>
             </div>
@@ -129,7 +126,7 @@
               <button id="method-play" class="solid-button" type="button">
                 <span lang="en">Play</span>
               </button>
-              <output id="method-time" for="method-seek" aria-live="off">0:00 / 0:34</output>
+              <output id="method-time" for="method-seek" aria-live="off">0:00 / 0:40</output>
               <button id="method-fullscreen" class="plain-button" type="button" aria-label="Full screen">⤢</button>
             </div>
           </div>

@@ -48,9 +48,10 @@
       return;
     }
 
+    const sizeLabel = { field: "Site size", indoor: "Scene area" }[video.group] ?? "Map size";
     const fields = [
       ["Scene type", video.scene],
-      [video.group === "indoor" ? "Scene area" : "Map size", video.size],
+      [sizeLabel, video.size],
       ["Target class", video.target],
     ];
     const facts = el("dl", "scene-facts");
