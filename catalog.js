@@ -3,7 +3,7 @@
     field: {
       name: "Real-world trials",
       description: "Three ground robots search outdoor, indoor, and mixed sites using onboard sensing and wireless mesh communication.",
-      conditions: "20 m communication range · Fixed or changing teams by scenario",
+      conditions: "30 m communication range · 10 m for the fire-extinguisher-box trial",
     },
     outdoor: {
       name: "Outdoor simulations",

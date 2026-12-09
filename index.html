@@ -4,13 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="CoSeek research project: belief-guided multi-robot target search with limited communication.">
-  <meta name="theme-color" content="#10243b">
+  <meta name="theme-color" content="#f6f8fc">
   <title>CoSeek · Belief-Guided Multi-Robot Target Search</title>
-  <link rel="stylesheet" href="styles.css?v=capabilities-v2">
-  <script src="catalog.js" defer></script>
+  <link rel="stylesheet" href="styles.css?v=atmosphere-v1">
+  <script src="catalog.js?v=field-communication" defer></script>
   <script src="media-data.js?v=elapsed-free" defer></script>
   <script src="gallery.js?v=capabilities-v1" defer></script>
   <script src="capabilities.js?v=capabilities-v2" defer></script>
+  <script src="site.js?v=atmosphere-v1" defer></script>
 </head>
 <body>
   <a class="skip" href="#abstract"><span lang="en">Skip to content</span></a>
@@ -18,7 +19,8 @@
     <div class="nav-wrap">
       <a class="wordmark" href="#top" aria-label="CoSeek"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span>CoSeek</a>
       <nav class="primary-nav" aria-label="Sections">
-        <a href="#abstract"><span lang="en">Abstract</span></a>
+        <a class="nav-secondary" href="#abstract"><span lang="en">Abstract</span></a>
+        <a href="#scenario"><span lang="en">Capabilities</span></a>
         <a href="#method"><span lang="en">Method</span></a>
         <a href="#experiments"><span lang="en">Experiments</span></a>
       </nav>
@@ -27,10 +29,39 @@
 
   <main id="top">
     <section class="hero" aria-labelledby="title">
-      <h1 class="wrap" id="title">
-        <span class="hero-mark">CoSeek</span>
-        <span lang="en" class="hero-title">Belief-Guided Regional Coordination for Decentralized Multi-Robot Target Search under Limited Communication</span>
-      </h1>
+      <div class="hero-atmosphere" aria-hidden="true">
+        <span class="hero-glow hero-glow-blue"></span>
+        <span class="hero-glow hero-glow-teal"></span>
+        <span class="hero-glow hero-glow-warm"></span>
+        <div class="hero-grid"></div>
+        <svg class="hero-routes" viewBox="0 0 1440 740" fill="none" preserveAspectRatio="xMidYMid slice">
+          <g stroke="#4b77b3" stroke-width="1.5">
+            <path d="M-30 180H100Q122 180 122 202V280Q122 302 144 302H246Q268 302 268 324V384"/>
+            <path d="M-24 472H64Q86 472 86 494V562Q86 584 108 584H245"/>
+            <circle cx="268" cy="384" r="5" fill="#4b77b3"/>
+            <circle cx="122" cy="202" r="35" stroke-dasharray="3 7"/>
+          </g>
+          <g stroke="#4c968c" stroke-width="1.5">
+            <path d="M1470 150H1334Q1312 150 1312 172V258Q1312 280 1290 280H1204"/>
+            <path d="M1470 552H1370Q1348 552 1348 530V456Q1348 434 1326 434H1194Q1172 434 1172 456V506"/>
+            <circle cx="1204" cy="280" r="5" fill="#4c968c"/>
+            <circle cx="1172" cy="506" r="5" fill="#4c968c"/>
+            <circle cx="1312" cy="172" r="44" stroke-dasharray="3 7"/>
+          </g>
+        </svg>
+      </div>
+      <div class="wrap hero-inner">
+        <p class="hero-kicker"><span aria-hidden="true"></span>Decentralized multi-robot target search</p>
+        <h1 id="title">
+          <span class="hero-mark">Co<span>Seek</span></span>
+          <span lang="en" class="hero-title">Belief-Guided Regional Coordination <span class="hero-title-detail">for Decentralized Multi-Robot Target Search <br>under Limited Communication</span></span>
+        </h1>
+        <div class="hero-actions">
+          <a class="hero-button hero-button-primary" href="#scenario">Explore CoSeek <span aria-hidden="true">→</span></a>
+          <a class="hero-button" href="#real-world"><svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="m7 4 9 6-9 6V4Z"/></svg>Real-world trials</a>
+        </div>
+        <ul class="hero-principles" aria-label="Framework principles"><li>Persistent regional beliefs</li><li>Opportunistic evidence exchange</li><li>Complementary search</li></ul>
+      </div>
     </section>
 
     <section class="wrap abstract section" id="abstract" aria-labelledby="abstract-heading">
@@ -47,7 +78,7 @@
     </section>
 
     <section class="wrap section" id="overview">
-      <header class="section-heading"><h2><span lang="en">CoSeek at a glance</span></h2></header>
+      <header class="section-heading"><p class="section-kicker">System overview</p><h2><span lang="en">CoSeek at a glance</span></h2></header>
       <figure class="paper-figure">
         <button id="expand-figure" class="figure-image" type="button" aria-label="Expand Figure 1">
           <img src="assets/project/overview.webp" width="2798" height="986" alt="CoSeek paper Figure 1, showing search challenges, regional coordination, and experimental outcomes.">
@@ -140,7 +171,7 @@
 
     <section class="method section" id="method">
       <div class="wrap">
-        <header class="section-heading"><h2><span lang="en">Method framework</span></h2></header>
+        <header class="section-heading"><p class="section-kicker">Inside CoSeek</p><h2><span lang="en">Method framework</span></h2></header>
         <p class="section-lead">
           <span lang="en">Follow how CoSeek represents TSR state, updates beliefs, exchanges evidence, assigns regions, and incorporates execution feedback.</span>
         </p>
@@ -185,7 +216,7 @@
     </section>
 
     <section class="wrap section experiments" id="experiments">
-      <header class="section-heading"><h2><span lang="en">Experiments</span></h2></header>
+      <header class="section-heading"><p class="section-kicker">From simulation to the field</p><h2><span lang="en">Experiments</span></h2></header>
       <nav class="experiment-nav" aria-label="Experiment categories">
         <a href="#real-world"><span lang="en">Real-world</span></a>
         <a href="#outdoor"><span lang="en">Outdoor</span></a>
