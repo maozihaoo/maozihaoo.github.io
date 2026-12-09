@@ -6,10 +6,11 @@
   <meta name="description" content="CoSeek research project: belief-guided multi-robot target search with limited communication.">
   <meta name="theme-color" content="#10243b">
   <title>CoSeek · Belief-Guided Multi-Robot Target Search</title>
-  <link rel="stylesheet" href="styles.css?v=abstract-reference">
+  <link rel="stylesheet" href="styles.css?v=capabilities-v1">
   <script src="catalog.js" defer></script>
   <script src="media-data.js?v=elapsed-free" defer></script>
-  <script src="gallery.js?v=elapsed-free" defer></script>
+  <script src="gallery.js?v=capabilities-v1" defer></script>
+  <script src="capabilities.js?v=capabilities-v1" defer></script>
 </head>
 <body>
   <a class="skip" href="#abstract"><span lang="en">Skip to content</span></a>
@@ -56,37 +57,85 @@
           <span lang="en"><strong>Figure 1.</strong> Search challenges, belief-guided coordination, and observed search outcomes.</span>
         </figcaption>
       </figure>
-      <section class="scenario media-block" id="scenario" aria-labelledby="scenario-heading">
-        <div class="media-heading">
-          <h3 id="scenario-heading">Scenario demonstration</h3>
+    </section>
+
+    <section class="capabilities" id="scenario" aria-label="CoSeek capabilities">
+      <article class="capability-chapter" id="target-search" aria-labelledby="target-search-heading">
+        <div class="wrap">
+          <header class="capability-heading">
+            <p class="capability-eyebrow"><span>01</span> Persistent Target-Directed Search</p>
+            <h2 id="target-search-heading">Search where the evidence leads.</h2>
+            <p class="capability-deck">Turn scene context, visual cues, and search history into evolving regional priorities.</p>
+          </header>
+          <div class="capability-player" data-capability="reasoning">
+            <div class="capability-screen">
+              <video id="reasoning-video" controls playsinline muted loop preload="none" poster="assets/project/scenario-intermittent.jpg" aria-label="Regional belief reasoning illustration">
+                <source src="assets/project/scenario-intermittent.mp4" type="video/mp4">
+              </video>
+              <span class="capability-scene-label">Regional belief reasoning</span>
+            </div>
+            <div class="capability-controls" hidden>
+              <div class="capability-transport">
+                <button class="capability-play" type="button" aria-label="Play regional belief reasoning">Play</button>
+                <button class="capability-replay" type="button" aria-label="Replay regional belief reasoning">↺</button>
+                <input class="capability-seek" type="range" min="0" max="12" value="0" step="0.01" aria-label="Regional belief reasoning timeline">
+                <output class="capability-time">0:00 / 0:12</output>
+                <button class="capability-fullscreen" type="button" aria-label="Full screen regional belief reasoning">⤢</button>
+              </div>
+              <div class="capability-steps" role="group" aria-label="Regional belief reasoning chapters"></div>
+            </div>
+            <div class="capability-caption">
+              <span class="capability-caption-index" aria-hidden="true">01</span>
+              <div><h3>Start from local observations.</h3><p>Each robot observes a different part of the environment and maintains its own regional search state.</p></div>
+            </div>
+          </div>
+          <div class="capability-notes">
+            <p><strong>Search knowledge persists.</strong> TSRs retain evidence beyond the current view. Scene context and far-field cues support promising regions; unsuccessful search progressively lowers their priority.</p>
+            <a href="#out-campus-car-1">Watch a campus search <span aria-hidden="true">↗</span></a>
+          </div>
         </div>
-        <div class="scenario-row">
-          <article class="scenario-card">
-            <video controls playsinline muted loop preload="none" poster="assets/project/scenario-team.jpg" aria-label="Fully Distributed Search with Dynamic Team Membership">
-              <source src="assets/project/scenario-team.mp4" type="video/mp4">
-            </video>
-            <div class="scenario-copy">
-              <h4><span class="scenario-number">1</span> <span>Fully Distributed Search with Dynamic Team Membership</span></h4>
+      </article>
+
+      <article class="capability-chapter capability-coordination" id="team-search" aria-labelledby="team-search-heading">
+        <div class="wrap">
+          <header class="capability-heading">
+            <p class="capability-eyebrow"><span>02</span> Complementary Search under Limited Communication</p>
+            <h2 id="team-search-heading">Keep search efforts complementary.</h2>
+            <p class="capability-deck">Coordinate from local evidence and intermittently received teammate information as connections and team membership change.</p>
+          </header>
+          <div class="capability-tabs" role="tablist" aria-label="Coordination scenarios" hidden>
+            <button id="communication-tab" type="button" role="tab" aria-selected="true" aria-controls="coordination-panel" data-scene="communication">Intermittent communication</button>
+            <button id="membership-tab" type="button" role="tab" aria-selected="false" aria-controls="coordination-panel" tabindex="-1" data-scene="membership">Changing team</button>
+          </div>
+          <div class="capability-player" id="coordination-panel" data-capability="coordination" role="tabpanel" aria-labelledby="communication-tab" tabindex="0">
+            <div class="capability-screen">
+              <video id="coordination-video" controls playsinline muted loop preload="none" poster="assets/project/scenario-complementary.jpg" aria-label="Complementary search under intermittent communication">
+                <source src="assets/project/scenario-complementary.mp4" type="video/mp4">
+              </video>
+              <span class="capability-scene-label">Intermittent communication</span>
             </div>
-          </article>
-          <article class="scenario-card">
-            <video controls playsinline muted loop preload="none" poster="assets/project/scenario-intermittent.jpg" aria-label="Belief Reasoning and Fusion under Limited Communication">
-              <source src="assets/project/scenario-intermittent.mp4" type="video/mp4">
-            </video>
-            <div class="scenario-copy">
-              <h4><span class="scenario-number">2</span> <span>Belief Reasoning and Fusion under Limited Communication</span></h4>
+            <div class="capability-controls" hidden>
+              <div class="capability-transport">
+                <button class="capability-play" type="button" aria-label="Play coordination scenario">Play</button>
+                <button class="capability-replay" type="button" aria-label="Replay coordination scenario">↺</button>
+                <input class="capability-seek" type="range" min="0" max="12" value="0" step="0.01" aria-label="Coordination scenario timeline">
+                <output class="capability-time">0:00 / 0:12</output>
+                <button class="capability-fullscreen" type="button" aria-label="Full screen coordination scenario">⤢</button>
+              </div>
+              <div class="capability-steps" role="group" aria-label="Coordination scenario chapters"></div>
             </div>
-          </article>
-          <article class="scenario-card">
-            <video controls playsinline muted loop preload="none" poster="assets/project/scenario-complementary.jpg" aria-label="Belief-Guided Complementary Task Assignment">
-              <source src="assets/project/scenario-complementary.mp4" type="video/mp4">
-            </video>
-            <div class="scenario-copy">
-              <h4><span class="scenario-number">3</span> <span>Belief-Guided Complementary Task Assignment</span></h4>
+            <div class="capability-caption">
+              <span class="capability-caption-index" aria-hidden="true">01</span>
+              <div><h3>Retain the local team view.</h3><p>Robots continue with their local search states and previously received teammate information.</p></div>
             </div>
-          </article>
+          </div>
+          <div class="capability-notes">
+            <p class="coordination-note"><strong>Local decisions, complementary effort.</strong> Regional beliefs guide where to search, while available teammate assignments help reduce redundant task choices.</p>
+            <a class="coordination-replay-link" href="#out-factory-dynamic">Watch a changing-team search <span aria-hidden="true">↗</span></a>
+          </div>
+          <noscript><p class="capability-fallback"><a href="assets/project/scenario-team.mp4">Watch the changing-team illustration ↗</a></p></noscript>
         </div>
-      </section>
+      </article>
     </section>
 
     <section class="method section" id="method">
