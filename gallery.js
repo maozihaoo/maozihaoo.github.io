@@ -11,8 +11,6 @@
   const media = new Map(window.COSEEK_MEDIA.map(item => [item.id, item]));
   const gallery = document.querySelector("#gallery");
   const figureDialog = document.querySelector("#figure-dialog");
-  const scenarioRow = document.querySelector(".scenario-row");
-  const scenarioVideos = [...scenarioRow.querySelectorAll("video")];
   const method = document.querySelector("#method-video");
   const methodControls = document.querySelector(".method-controls");
   const methodTimeline = document.querySelector(".method-timeline");
@@ -170,6 +168,7 @@
   function makeCard(video) {
     const title = video.title;
     const article = el("article", video.featured ? "card card-featured" : "card");
+    article.id = video.id;
     const surface = el("div", "media-surface");
     const options = el("div", "player-options");
     options.hidden = true;
@@ -328,7 +327,6 @@
   method.addEventListener("loadedmetadata", () => {
     methodInputs.forEach(input => { input.disabled = false; });
   }, { once: true });
-  autoplayInlineGroup(scenarioVideos[0], scenarioVideos);
   autoplayInlineGroup(method, [method]);
   syncMethod();
 
