@@ -8,7 +8,7 @@
     compare: "comparison",
   };
   const { groups, videos } = window.COSEEK_CATALOG;
-  const durations = new Map(window.COSEEK_MEDIA.map(({ id, duration }) => [id, duration]));
+  const media = new Map(window.COSEEK_MEDIA.map(item => [item.id, item]));
   const gallery = document.querySelector("#gallery");
   const figureDialog = document.querySelector("#figure-dialog");
   const scenarioRow = document.querySelector(".scenario-row");
@@ -38,7 +38,8 @@
 
   function mediaPath(video, type) {
     const folder = video.group === "compare" ? "assets/project" : "assets";
-    return folder + "/" + video.id + "." + type;
+    const path = folder + "/" + video.id + "." + type;
+    return type === "mp4" ? path + "?v=" + media.get(video.id).bytes : path;
   }
 
   function appendDescription(container, video) {
@@ -183,7 +184,7 @@
     image.src = mediaPath(video, "jpg");
     const triangle = el("span", "play-icon");
     triangle.setAttribute("aria-hidden", "true");
-    const duration = durations.get(video.id);
+    const duration = media.get(video.id).duration;
     button.append(image, triangle, el("span", "card-duration", time(duration)));
     surface.append(button);
     button.addEventListener("click", () => playExperiment(video, surface, options), { once: true });
