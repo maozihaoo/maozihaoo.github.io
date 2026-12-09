@@ -1,0 +1,89 @@
+{
+  "fps": 30,
+  "frame_count": 1200,
+  "caption_box": {
+    "x": 82,
+    "y": 888,
+    "width": 1494,
+    "height": 128
+  },
+  "background": [
+    240,
+    243,
+    250
+  ],
+  "segments": [
+    {
+      "start_frame": 0,
+      "end_frame": 94,
+      "title": "Couple persistent regional beliefs with decentralized coordination.",
+      "body": "Each robot reasons and coordinates from local observations and intermittently received teammate information."
+    },
+    {
+      "start_frame": 95,
+      "end_frame": 257,
+      "title": "Retain target evidence and exploration progress in persistent TSRs.",
+      "body": "Organize observations and search outcomes across time, space, and robots into lasting regional search states."
+    },
+    {
+      "start_frame": 258,
+      "end_frame": 312,
+      "title": "Associate distributed evidence with stable regional identities.",
+      "body": "Scene context, cues beyond the geometric map, and search outcomes inform the corresponding regions."
+    },
+    {
+      "start_frame": 313,
+      "end_frame": 564,
+      "title": "Refine regional beliefs as distinct evidence components evolve.",
+      "body": "Revise scene priors, retain far-field support, and accumulate negative evidence as unsuccessful coverage grows."
+    },
+    {
+      "start_frame": 565,
+      "end_frame": 615,
+      "title": "Maintain local search states despite intermittent communication.",
+      "body": "Each robot retains regional information from its own observations and previously received teammate records."
+    },
+    {
+      "start_frame": 616,
+      "end_frame": 779,
+      "title": "Integrate exchanged evidence according to its role in belief reasoning.",
+      "body": "Robots opportunistically share TSR records to refine regional beliefs and reduce belief discrepancies."
+    },
+    {
+      "start_frame": 780,
+      "end_frame": 1005,
+      "title": "Independently allocate search effort using regional beliefs.",
+      "body": "Each robot accounts for access costs and available teammate assignments to sustain complementary search."
+    },
+    {
+      "start_frame": 1006,
+      "end_frame": 1199,
+      "title": "Use search feedback to revise beliefs and subsequent assignments.",
+      "body": "Execution feedback and asynchronously received records update each robot's persistent search states."
+    }
+  ],
+  "source": "method-v2.mp4",
+  "output": "method-v3.mp4",
+  "title_style": {
+    "font": "Lato-Semibold",
+    "size": 40,
+    "x": 10,
+    "y": 14,
+    "fill": [
+      27,
+      41,
+      59
+    ]
+  },
+  "body_style": {
+    "font": "Lato-Regular",
+    "size": 28,
+    "x": 10,
+    "y": 74,
+    "fill": [
+      84,
+      97,
+      112
+    ]
+  }
+}
