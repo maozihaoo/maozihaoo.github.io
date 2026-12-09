@@ -60,7 +60,7 @@ h1 { line-height: 1.19; }
 }
 .abstract .section-heading { margin: 0; }
 .abstract .section-heading h2 { font: 720 clamp(30px, 3.7vw, 45px)/1.13 var(--sans); }
-.abstract-copy { color: var(--ink); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.78; }
+.abstract-copy { color: var(--ink); font-size: clamp(16px, 1.3vw, 18px); line-height: 1.78; text-align: justify; }
 .abstract-copy p + p { margin-top: 1.2em; }
 .abstract-copy strong { color: var(--navy); }
 .paper-figure { padding: 16px; border: 1px solid var(--line); background: var(--white); border-radius: 14px; box-shadow: var(--shadow); }
