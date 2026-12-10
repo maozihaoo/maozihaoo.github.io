@@ -17,7 +17,7 @@
     },
     compare: {
       name: "Baseline comparisons",
-      description: "CoSeek, ApexNav, MCoCoNav, and M-TARE search under matched conditions. The curves plot cumulative discoveries against total team travel.",
+      description: "CoSeek, Multi-ApexNav, MCoCoNav, and M-TARE search under matched conditions. The curves plot cumulative discoveries against total team travel.",
       conditions: "3 robots per method · 20 m links · 500 m team travel budget",
     },
   };

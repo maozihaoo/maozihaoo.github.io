@@ -40,7 +40,10 @@
     if (type === "jpg" && (video.group === "outdoor" || video.group === "indoor")) {
       return path + "?v=elapsed-free";
     }
-    return type === "mp4" ? path + "?v=" + media.get(video.id).bytes : path;
+    if (type === "mp4" || (type === "jpg" && video.group === "compare")) {
+      return path + "?v=" + media.get(video.id).bytes;
+    }
+    return path;
   }
 
   function appendDescription(container, video) {
